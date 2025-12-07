@@ -26,6 +26,11 @@
 .footer-distributed .footer-left{
 	width: 40%;
 }
+body {
+    background: #071225;
+    margin: 0;
+    color: #e8f5ff;
+}
 
 /* The company logo */
 

@@ -1,206 +1,353 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-      <title>SLOCV Unit</title>
-	  <link rel="icon"  type="image/png" href="228-2285847_emblem-of-sri-lanka-national-emblem-of-sri.png">
-
- 
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-	  <link href="css/style.css" rel="stylesheet">
-	  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
-
- 
-<body>
-	
 <?php
-	session_start();
-	include "DBconnection.php";
-	if(!isset($_SESSION['email']))
-	{
-		header("location:loginindex.php");
-	}
-	else
-	{
-		$id = $_SESSION['id']; 
-		$email = $_SESSION['email'];
-		
-		$result = mysqli_query($conn,"SELECT * FROM patients WHERE id='" . $id."'");
-		$row  = mysqli_fetch_array($result);
-		
-		if($row >0)
-		{
-		$name=$row['name'];
-		$password =$row['password'];
-		 		}
-
-	}
-	  ?>
-	
-	
-	
-	
-<div class="topnav" style=" margin-top: -20px  " >
-<a style="padding-top:0px; padding-bottom: 0px"><img height="60px" src="228-2285847_emblem-of-sri-lanka-national-emblem-of-sri.png"></a>
-<h2 style="font-family: Segoe, 'Segoe UI', 'DejaVu Sans', 'Trebuchet MS', Verdana, 'sans-serif'">SRI LANKAN ONLINE COVID VACCINATION</h2>
- 	
-<a  href="VaccineIndex.php">Home</a>
-<a  href="Vaccinedetails.php">Vaccine Details</a>
-<a  href="myprofile.php">My Profile</a>	
-<a  href="about.php">About SLOC-V Unit</a>	
-<a  href="userLogout.php">Log out</a>	
-<h3  align="right" style="font-family:Cambria, 'Hoefler Text', 'Liberation Serif', Times, 'Times New Roman', 'serif'">User - <?php echo $name;?></h3>
- 
-	
- 
-</div>
-	
-	
-	
-<div class="section1" align="center" style="  margin-bottom: 20px;" >
-	
-<div style="margin-top: 10px"> 
-	
- 
-<!--
-	<br>	<br>	<br>	<br>
-	<a href="one.php"> <button style="width: 200px; font-family: 'Gill Sans', 'Gill Sans MT', 'Myriad Pro', 'DejaVu Sans Condensed', Helvetica, Arial, 'sans-serif';font-size: 28px" class="btn btn-Primary btn-lg">First Vaccine</button></a>
--->
-	  
-<!--	<a href="secondVACCINE.php"> <button style="width: 200px; font-family: 'Gill Sans', 'Gill Sans MT', 'Myriad Pro', 'DejaVu Sans Condensed', Helvetica, Arial, 'sans-serif';font-size: 28px"  class="btn btn-Primary btn-lg">Second Vaccine</button></a>-->
-	
-	
-	
-	<?php
-
+session_start();
 include "DBconnection.php";
-$result = mysqli_query($conn,"SELECT * FROM first_vaccine_requests WHERE patientID='" . $id."'");
-$row  = mysqli_fetch_array($result);	
-		
-		ob_start(); 
-		$f1 = "<a href='one.php'><button style='width: 200px; font-family: 'Gill Sans', 'Gill Sans MT', 'Myriad Pro', 'DejaVu Sans Condensed', Helvetica, Arial, 'sans-serif';font-size: 28px'  class='btn btn-Primary btn-lg'>  First Vaccine</button></a>"; 
-	
-		$f2 = "<a href='secondVACCINE.php'><button style='width: 200px; font-family: 'Gill Sans', 'Gill Sans MT', 'Myriad Pro', 'DejaVu Sans Condensed', Helvetica, Arial, 'sans-serif';font-size: 28px'  class='btn btn-Primary btn-lg'>Second Vaccine</button></a>";
-	
-		echo $f1;	 
-	 
-		if($row >0)
-		{
-         $FvaccineLocation=$row['FvaccineLocation'];
-         $FvaccineTime=$row['FvaccineTime'];
-		 $status1=$row['status']; 
 
-		if($status1 == "") {
-  		ob_end_clean();
-			
-		echo "<h1 class='alert-warning'>PENDING VACCINE 1</h1>";
-		echo "<h2 class='alert-info'>Location - $FvaccineLocation</h12>";
-		echo "<h2 class='alert-info'>Date/Time - $FvaccineTime</h2>";	
-		ob_start(); 	
-		}
-		if($status1 == "compleated") {
-		ob_end_clean();	
-		 
-		ob_start(); 	
-  		echo $f2; 
-		 
-		}
-    	 
+// Si pas connecté — redirection
+if(!isset($_SESSION['email'])) {
+    header("Location: loginindex.php");
+    exit();
 }
-	
-	include "DBconnection.php";
-$result = mysqli_query($conn,"SELECT * FROM second_vaccine_requests WHERE patientID='" . $id."'");
-$row  = mysqli_fetch_array($result);	
-		
 
-		if($row >0)
-		{
-         $SvaccineLocation=$row['SvaccineLocation'];
-         $SvaccineTime=$row['SvaccineTime'];
-		 $status2=$row['status']; 
+$id = $_SESSION['id'];
+$email = $_SESSION['email'];
 
-		if($status2 == "") {
-  		ob_end_clean();
-		echo "<h1 class='alert-warning'>PENDING VACCINE 2</h1>";
-		echo "<h2 class='alert-info'>Location - $SvaccineLocation</h2>";
-		echo "<h2 class='alert-info'>Date/Time  - $SvaccineTime</h2>";	
-			ob_start(); 
-		}
-		if($status2 == "compleated") {
-			
-		ob_end_clean();
-  		 
-		echo "<h1 class='alert-success'>YOU WERE AMONG THOSE WHO COMPLEATED THE VACCINE</h1>";
-		echo "<button class='btn btn-info'><a href='certificate.php'>Get Your Certificate</a></button>";
-		echo "<h2 class='alert-danger'>Share below Image with your love ones</h2>";	
-		echo "<img src='images/IGotMyShot_Logo-FINAL.jpg' width=480px>";	
-		}
-    	 
+// Récupération des infos patient (sécurisation simple)
+$id_safe = mysqli_real_escape_string($conn, $id);
+$result = mysqli_query($conn, "SELECT * FROM patients WHERE id='$id_safe' LIMIT 1");
+
+$name = '';
+$password = '';
+if ($result && mysqli_num_rows($result) > 0) {
+    $row = mysqli_fetch_assoc($result);
+    $name = $row['name'] ?? '';
+    $password = $row['password'] ?? '';
 }
-	 
 ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unité SLOCV - Vaccination</title>
+<link rel="icon" type="image/png" href="min_sante_2408.png">
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 
-	 
-	
-</div>		  
+<style>
+/* === STRUCTURE GLOBALE === */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/vaccin.jpg') no-repeat center center;
+    background-size: cover;
+    color: #fff;
+}
 
-</div>	
-	
-	
-	
-<footer class="footer-distributed">
+/* container principal pour pousser le footer en bas */
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-			<div class="footer-left">
+/* NAVBAR */
+.topnav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background: rgba(0,0,0,0.6);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    gap: 12px;
+}
 
-				<a> </a>
+.topnav .brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
 
-				<p class="footer-links">
-					<a  href="index.html">Home</a>
-<a  href="index.html">Vaccine Details</a>
-				</p>
+.topnav img.logo {
+    height: 60px;
+    width: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
 
-				<p class="footer-company-name">SLOCV UNIT  © 2021</p>
-			</div>
+.topnav nav a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.18s;
+}
 
-			<div class="footer-center">
+.topnav nav a:hover {
+    color: #43e97b;
+    transform: scale(1.05);
+}
 
-				<div>
-					<i class="fa fa-map-marker"></i>
-					<p>Epidemiology Unit, Ministry of Health ,<br> De Saram Place, Colombo 10</p>
-				</div>
+.topnav h2 {
+    margin: 0;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
 
-				<div>
-					<i class="fa fa-phone"></i>
-					<p>+94-11-2681548 Fax : +94-11-2696583</p>
-				</div>
+.topnav h3 {
+    font-size: 14px;
+    font-weight: normal;
+    color: #ffeb3b;
+}
 
-				<div>
-					<i class="fa fa-envelope"></i>
-						<p><a href="">  chepid@sltnet.lk  , epidunit@sltnet.lk  </a></p>
-				</div>
+/* USER ICON / INFO */
+.user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+}
 
-			</div>
+.user img.user-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
 
-			<div class="footer-right">
+.user i.fa-user-shield {
+    font-size: 16px;
+    color: #fff;
+    margin-right: 2px;
+}
 
-				<p class="footer-company-about">
-					<span>Copyright © Epidemiology Unit - 2019</span>
-					Last Updated on Thursday, 26 August 2021 03:12, and music festivals.26 August 2021 03:12, and music festivals.26 August 2021 03:12, and music festivals.
-				</p>
+/* MAIN CONTENT */
+.content {
+    flex: 1;               /* pousse le footer en bas si peu de contenu */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 30px 20px;
+}
 
-				 
+.section1 {
+    width: 100%;
+    max-width: 1000px;
+    background: rgba(0,0,0,0.55);
+    padding: 28px;
+    border-radius: 12px;
+    margin: 40px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    animation: fadeInUp 1s ease;
+    color: #fff;
+}
 
-			</div>
+/* Boutons */
+.section1 .actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+    margin-bottom: 16px;
+}
 
-		</footer>
-	
-	
+.section1 button.btn {
+    min-width: 200px;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 10px;
+}
 
-	
-	
-<script src="js/slider.js"></script>	
+/* Alerts */
+.alert-warning, .alert-info, .alert-success, .alert-danger {
+    padding: 12px 16px;
+    margin: 12px auto;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Image de partage */
+.section1 img.result-image {
+    width: 100%;
+    max-width: 480px;
+    display: block;
+    margin: 14px auto 0;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+@keyframes fadeInUp {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* FOOTER */
+footer {
+    background: rgba(0,0,0,0.75);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    color: #fff;
+    font-size: 14px;
+    gap: 12px;
+}
+
+/* petits écrans */
+@media (max-width:768px){
+    .topnav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .topnav nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .section1 {
+        margin: 20px 0;
+        padding: 18px;
+    }
+    .section1 button.btn {
+        min-width: 160px;
+        font-size: 16px;
+    }
+    footer {
+        font-size: 13px;
+    }
+}
+</style>
+
+</head>
+<body>
+<div class="wrapper">
+
+<!-- NAVBAR -->
+<div class="topnav" role="navigation" aria-label="Main navigation">
+    <div class="brand">
+        <img class="logo" src="images/vaccin.jpg" alt="logo Vaccination">
+        <div>
+            <h2>Temps de Vaccination</h2>
+            <h3>Unité SLOCV</h3>
+        </div>
+    </div>
+
+    <nav>
+        <a href="VaccineIndex.php">Accueil</a>
+        <a href="Vaccinedetails.php">Détails Vaccin</a>
+        <a href="myprofile.php">Mon Profil</a>
+        <a href="about.php">À propos</a>
+        <a href="userLogout.php">Déconnexion</a>
+    </nav>
+
+    <div class="user" aria-live="polite">
+        <img src="images/man_13486413.png" class="user-icon" alt="User icon">
+        <i class="fa fa-user-shield" aria-hidden="true"></i>
+        <span><?php echo htmlspecialchars($name); ?></span>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="content" role="main">
+    <section class="section1" aria-labelledby="vaccination-title">
+        <h1 id="vaccination-title" style="text-align:center; margin-top:0;">Gérer vos vaccins</h1>
+
+        <div class="actions" role="group" aria-label="Actions vaccins">
+            <?php
+            // boutons
+            $f1 = "<a href='one.php'><button class='btn btn-primary'>Premier Vaccin</button></a>";
+            $f2 = "<a href='secondVACCINE.php'><button class='btn btn-primary'>Deuxième Vaccin</button></a>";
+            echo $f1;
+            ?>
+        </div>
+
+        <?php
+        // PREMIER VACCIN : affichage si existe
+        $res1 = mysqli_query($conn, "SELECT * FROM first_vaccine_requests WHERE patientID='$id_safe' LIMIT 1");
+        if ($res1 && mysqli_num_rows($res1) > 0) {
+            $row1 = mysqli_fetch_assoc($res1);
+            $FvaccineLocation = $row1['FvaccineLocation'] ?? '';
+            $FvaccineTime = $row1['FvaccineTime'] ?? '';
+            $status1 = $row1['status'] ?? '';
+
+            if ($status1 === "" || is_null($status1)) {
+                echo "<div class='alert-warning' role='status'>Vaccin 1 en attente</div>";
+                echo "<div class='alert-info'>Lieu : " . htmlspecialchars($FvaccineLocation) . "</div>";
+                echo "<div class='alert-info'>Date/Heure : " . htmlspecialchars($FvaccineTime) . "</div>";
+            } elseif (strtolower($status1) === 'compleated' || strtolower($status1) === 'completed') {
+                // Si complété, afficher bouton pour deuxième
+                echo "<div style='text-align:center; margin-top:12px;'>$f2</div>";
+            } else {
+                // autre état
+                echo "<div class='alert-info'>Statut vaccin 1 : " . htmlspecialchars($status1) . "</div>";
+            }
+        }
+
+        // SECOND VACCIN : affichage si existe
+        $res2 = mysqli_query($conn, "SELECT * FROM second_vaccine_requests WHERE patientID='$id_safe' LIMIT 1");
+        if ($res2 && mysqli_num_rows($res2) > 0) {
+            $row2 = mysqli_fetch_assoc($res2);
+            $SvaccineLocation = $row2['SvaccineLocation'] ?? '';
+            $SvaccineTime = $row2['SvaccineTime'] ?? '';
+            $status2 = $row2['status'] ?? '';
+
+            if ($status2 === "" || is_null($status2)) {
+                echo "<div class='alert-warning' role='status'>Vaccin 2 en attente</div>";
+                echo "<div class='alert-info'>Lieu : " . htmlspecialchars($SvaccineLocation) . "</div>";
+                echo "<div class='alert-info'>Date/Heure : " . htmlspecialchars($SvaccineTime) . "</div>";
+            } elseif (strtolower($status2) === 'compleated' || strtolower($status2) === 'completed') {
+                echo "<div class='alert-success'>Vous avez complété la vaccination !</div>";
+                echo "<div style='text-align:center; margin-top:10px;'><a href='certificate.php' class='btn btn-info'>Obtenir votre certificat</a></div>";
+                echo "<div class='alert-danger' style='margin-top:12px;'>Partagez l'image ci-dessous avec vos proches :</div>";
+                echo "<img class='result-image' src='images/IGotMyShot_Logo-FINAL.jpg' alt='IGotMyShot' />";
+            } else {
+                echo "<div class='alert-info'>Statut vaccin 2 : " . htmlspecialchars($status2) . "</div>";
+            }
+        }
+        ?>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer role="contentinfo">
+    <div>
+        <p><a href="index.html">Accueil</a> | <a href="index.html">Détails du Vaccin</a></p>
+        <p>SANTE UNIT © 2025</p>
+    </div>
+    <div>
+        <p><i class="fa fa-map-marker" aria-hidden="true"></i> Rue 1925, Ministère de la Santé, Sousse</p>
+        <p><i class="fa fa-phone" aria-hidden="true"></i> +216 198</p>
+        <p><i class="fa fa-envelope" aria-hidden="true"></i> <a href="mailto:santetunisie@gmail.tn">santetunisie@gmail.tn</a></p>
+    </div>
+    <div>
+        <p>Dernière mise à jour : 06 Décembre 2025</p>
+    </div>
+</footer>
+
+</div> <!-- /.wrapper -->
+
+<script src="js/slider.js"></script>
+<script src="js/bootstrap.min.js"></script>
 </body>
 </html>
